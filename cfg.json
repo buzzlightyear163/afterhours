@@ -1,0 +1,27 @@
+{
+ "name": "AFTERHOURS",
+ "theme": "lunar",
+ "mark": "gap",
+ "line1": "Solana prices",
+ "line2": "the open first.",
+ "tagline": "Monday's gap shows up on Sunday.",
+ "sub": "Implied opens for US stocks \u00b7 Solana xStocks \u00d7 Hyperliquid HIP-3",
+ "domain": "afterhours.trade",
+ "figs": [
+  [
+   "93.5",
+   "%",
+   "direction called at 09:00 ET, backtest"
+  ],
+  [
+   "16",
+   "stocks",
+   "on two 24/7 venues"
+  ],
+  [
+   "65.5",
+   "h",
+   "every weekend between the bells"
+  ]
+ ]
+}

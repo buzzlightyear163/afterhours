@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="lunar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal · AFTERHOURS</title>
+<meta name="description" content="Implied opens for 16 US stocks from Solana xStocks and Hyperliquid HIP-3 perps, the overnight tape and a card to share the gap.">
+<meta name="theme-color" content="#060708">
+<meta property="og:title" content="AFTERHOURS · Solana prices the open first.">
+<meta property="og:description" content="Monday's gap shows up on Sunday. Live implied opens for US stocks from Solana xStocks and Hyperliquid HIP-3 perps.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fav.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nattnat.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="rail">
+  <a class="rail-home" href="index.html" aria-label="AFTERHOURS home">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:750;font-size:1.0625rem;letter-spacing:.02em">AFTERHOURS</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="index.html#board"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4.5h12M3 9h12M3 13.5h12"/><path d="M11 3v3M7 7.5v3M12.5 12v3"/></svg>Board</a>
+    <a class="rail-link" href="app.html" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2"/><path d="M5.5 7l2 2-2 2M9.5 11h3"/></svg>Terminal</a>
+    <a class="rail-link" href="index.html#weekend"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 13h13"/><path d="M5 13a4 4 0 0 1 8 0"/><path d="M9 4v2M3.6 6.6l1.4 1.4M14.4 6.6 13 8"/></svg>Weekend</a>
+    <a class="rail-link" href="index.html#forecast"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5 6.5 9l3 2.5 6-7"/><path d="M12 4.5h3.5V8" stroke-dasharray="1.6 1.6"/></svg>Forecast</a>
+    <a class="rail-link" href="docs.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" id="live" href="index.html" data-status="connecting" aria-label="NYSE status">
+    <b><i></i><em id="liveState" style="font-style:normal">NYSE</em></b><span id="liveTime">connecting</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main">
+  <a href="index.html#board">Board</a><a href="app.html" aria-current="page">Terminal</a><a href="index.html#weekend">Weekend</a><a href="index.html#forecast">Forecast</a><a href="docs.html">Docs</a>
+</nav>
+
+<main id="main">
+  <div class="tabs">
+    <div class="wrap">
+      <nav aria-label="Terminal"><a href="#all" aria-current="page">All stocks</a><a href="#tape">Overnight tape</a><a href="#split">Venue split</a><a href="#share">Share</a></nav>
+      <div class="end"><label class="search"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.25"/><path d="m12 12 3.5 3.5"/></svg><input id="q" placeholder="Ticker, e.g. TSLA" aria-label="Filter by ticker"></label></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="page-head">
+      <div class="title"><h1 class="t-h1">Terminal</h1><span class="chip" id="lamp" data-tone=""><i></i><span>Connecting</span></span></div>
+      <span class="mono faint" id="upd">—</span>
+    </header>
+    <div class="figrow">
+      <div><span class="k" id="k1">NYSE</span><span class="v num" id="v1">—</span></div>
+      <div><span class="k" id="k2">Largest implied gap</span><span class="v num" id="v2">—</span></div>
+      <div><span class="k">Widest venue split</span><span class="v num" id="v3">—</span></div>
+      <div><span class="k">Hyperliquid stock perps, 24 h</span><span class="v num" id="v4">—</span></div>
+    </div>
+    <div class="grid-app">
+      <section class="panel" data-flush id="all">
+        <header><h2 id="allTitle">All stocks</h2><span class="aside" id="allAside">Click a row for its tape</span></header>
+        <div class="body scroll-x">
+          <table class="table tt">
+            <thead><tr><th data-k="s">Stock</th><th class="r" id="thRef">Last close</th><th class="r">Solana</th><th class="r" data-k="gS">vs close</th><th class="r">Hyperliquid</th><th class="r" data-k="gH">vs close</th><th class="r" data-k="gap" aria-sort="descending" id="thGap">Implied gap</th><th class="r" data-k="apart">Apart</th></tr></thead>
+            <tbody id="tbody"><tr><td colspan="8"><div class="skel" style="height:420px"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <aside>
+        <section class="panel detail">
+          <header><h2 id="dName">—</h2><span class="aside" id="dSub"></span></header>
+          <div class="body">
+            <p class="big" id="dGap">—</p>
+            <p class="muted t-small" id="dWhat" style="margin-top:6px">—</p>
+            <div class="kv" id="dKv"></div>
+          </div>
+        </section>
+        <section class="panel" id="split">
+          <header><h2>Venue split</h2><span class="aside">Solana vs Hyperliquid</span></header>
+          <div class="body"><ul class="list splitl" id="splitL"><li class="faint">Reading both venues.</li></ul></div>
+        </section>
+      </aside>
+    </div>
+    <section class="panel" style="margin-top:var(--s4)" id="tape">
+      <header><h2 id="tapeT">Overnight tape</h2><span class="aside" id="tapeA">Hyperliquid, 15-minute candles, last 48 h · % vs last close · shaded: NYSE open</span></header>
+      <div class="body chart" id="chart"><div class="skel" style="height:260px"></div></div>
+    </section>
+    <section class="panel" style="margin:var(--s4) 0 var(--s9)" id="share">
+      <header><h2>Share the gap</h2><span class="aside">1200 × 630 card, drawn from the live board</span></header>
+      <div class="body share">
+        <canvas id="card" width="1200" height="630" aria-label="Share card preview"></canvas>
+        <div class="row-btns"><button class="btn btn-primary" id="dl">Download card</button><a class="btn btn-secondary" id="post" target="_blank" rel="noopener">Post on X</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:1.25rem;letter-spacing:.02em"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>AFTERHOURS</span>
+        <p class="line">Solana prices the open first.</p>
+      </div>
+      <nav aria-label="Footer"><a href="index.html#board">Board</a><a href="app.html">Terminal</a><a href="index.html#weekend">Weekend</a><a href="index.html#forecast">Forecast</a><a href="docs.html">Docs</a></nav>
+    </div>
+    <div class="base">
+      <span class="t-mono">Prices: Jupiter · Hyperliquid · NYSE close · not investment advice</span>
+      <nav aria-label="Legal"><a href="docs.html">Methodology</a><a href="#" class="xLink">X</a></nav>
+    </div>
+    <p class="t-small faint" style="margin-top:var(--s4)">Live parts read public APIs in your browser. Hit rates are a backtest on public data. The forecast feed is a preview and is marked as such. Not investment advice. All times are New York (ET) unless stated.</p>
+  </div>
+</footer>
+
+<script src="nattnat.js"></script>
+<script src="project.js"></script>
+<script>
+NN.boot();
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('.xLink').forEach((a) => (a.href = CONFIG.x));
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nyLabel = (date) => { const p = MKT.parts(date); return { wd: MKT.DAYS[p.wd] || p.wd, d: p.d, m: MON[p.m - 1], hm: String(p.h).padStart(2, '0') + ':' + String(p.mi).padStart(2, '0') }; };
+
+/* ---------- clock ---------- */
+function clock() {
+  const s = MKT.session(), now = Date.now();
+  $('#liveState').textContent = s.open ? 'OPEN' : 'CLOSED';
+  $('#liveTime').textContent = MKT.clock((s.open ? s.closeAt : s.next) - now);
+  $('#live').dataset.status = 'live';
+  $('#k1').textContent = s.open ? 'NYSE open · closes in' : 'NYSE closed · opens in';
+  $('#v1').innerHTML = MKT.span((s.open ? s.closeAt : s.next) - now) .replace(/ h /, '<small>h</small> ').replace(/ m$/, '<small>m</small>');
+}
+clock(); setInterval(clock, 1000);
+
+/* ---------- state ---------- */
+let sel = (location.hash.match(/^#([A-Z]{1,5})$/) || [])[1] || 'TSLA', sortK = 'gap', sortDir = -1, filter = '', last = [];
+const absK = new Set(['gap', 'gS', 'gH']);
+
+function board() {
+  const st = DATA.state, status = DATA.status(), sess = MKT.session(st.snap ? st.snapAt : new Date()), live = sess.open;
+  const map = { live: ['live', 'Live'], partial: ['live', 'Live · partial'], snapshot: ['snapshot', 'Snapshot'], connecting: ['', 'Connecting'] };
+  $('#lamp').dataset.tone = map[status][0]; $('#lamp').querySelector('span').textContent = map[status][1];
+  $('#upd').textContent = status === 'snapshot' ? 'snapshot taken ' + st.snapAt.toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'updated ' + new Date(st.at).toLocaleTimeString('en-GB', { hour12: false });
+  $('#thRef').textContent = live ? 'NYSE now' : 'Last close';
+  $('#thGap').textContent = live ? 'Premium' : 'Implied gap';
+  $('#k2').textContent = live ? 'Largest premium' : 'Largest implied gap';
+  $('#allTitle').textContent = live ? 'All stocks · premium to NYSE' : 'All stocks · implied open';
+  const rows = DATA.rows(sess); last = rows;
+  const ok = rows.filter((r) => r.gap !== null);
+  if (!ok.length) return;
+  const top = [...ok].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0], split = rows.filter((r) => r.apart !== null).sort((a, b) => b.apart - a.apart);
+  $('#v2').innerHTML = `<span class="${FX.sign(top.gap)}">${FX.pct(top.gap)}</span><small>${top.s}</small>`;
+  $('#v3').innerHTML = split[0] ? `${FX.bps(split[0].apart)}<small>bps · ${split[0].s}</small>` : '—';
+  $('#v4').innerHTML = FX.usd(rows.reduce((a, r) => a + (r.hlVol || 0), 0));
+  table(); detail(); splitList(split); card();
+}
+function table() {
+  const max = Math.max(0.005, ...last.filter((r) => r.gap !== null).map((r) => Math.abs(r.gap)));
+  const v = (r) => (absK.has(sortK) ? Math.abs(r[sortK] ?? 0) : r[sortK] ?? -1);
+  const rows = last.filter((r) => !filter || r.s.includes(filter) || r.name.toUpperCase().includes(filter))
+    .sort((a, b) => sortK === 's' ? sortDir * a.s.localeCompare(b.s) : sortDir * (v(a) - v(b)));
+  const live = last[0] && last[0].live;
+  $('#tbody').innerHTML = rows.map((r) => {
+    const w = r.gap === null ? 0 : (Math.min(1, Math.abs(r.gap) / max) * 50).toFixed(2), sg = FX.sign(r.gap);
+    return `<tr data-s="${r.s}" ${r.s === sel ? 'data-sel' : ''}><td><span class="s">${r.s}</span><span class="nm">${r.name}</span></td>
+      <td class="r mono">${FX.px(r.ref)}</td><td class="r mono">${FX.px(r.sol)}</td><td class="r mono ${FX.sign(r.gS)}">${FX.pct(r.gS)}</td>
+      <td class="r mono">${FX.px(r.hl)}${r.hlIndex ? '<small>idx</small>' : ''}</td><td class="r mono ${FX.sign(r.gH)}">${FX.pct(r.gH)}</td>
+      <td class="r"><span class="gapc ${sg}"><span class="bar"><i style="${(r.gap || 0) >= 0 ? 'left' : 'right'}:50%;width:${w}%"></i></span><b class="mono">${FX.pct(r.gap)}</b></span></td>
+      <td class="r mono">${FX.bps(r.apart)}</td></tr>`;
+  }).join('') || `<tr><td colspan="8" class="faint">No stock matches “${filter}”.</td></tr>`;
+}
+function detail() {
+  const r = last.find((x) => x.s === sel); if (!r) return;
+  const live = r.live;
+  $('#dName').textContent = `${r.s} · ${r.name}`;
+  $('#dSub').textContent = live ? 'premium to NYSE now' : 'implied opening gap';
+  $('#dGap').innerHTML = `<span class="${FX.sign(r.gap)}">${FX.pct(r.gap)}</span>`;
+  const n = nyLabel(MKT.session().next);
+  $('#dWhat').textContent = live ? 'How far the two 24/7 venues trade from the live NYSE price.' : `Where the two 24/7 venues say ${r.s} opens on ${n.wd} ${n.d} ${n.m}, 09:30 ET.`;
+  $('#dKv').innerHTML = [
+    [live ? 'NYSE now' : 'Last close', FX.px(r.ref) + (r.refSrc && r.refSrc !== 'NYSE' ? ' · ' + r.refSrc : '')],
+    ['Solana · xStock', `${FX.px(r.sol)} · ${FX.pct(r.gS)}`],
+    ['Hyperliquid · ' + (r.hlMkt || 'HIP-3'), `${FX.px(r.hl)} · ${FX.pct(r.gH)}`],
+    [live ? 'On-chain mid' : 'Implied open', FX.px(r.implied)],
+    ['Venues apart', r.apart === null ? '—' : FX.bps(r.apart) + ' bps'],
+    ['Solana liquidity', r.liq ? FX.usd(r.liq) : '—'],
+    ['Hyperliquid 24 h volume', r.hlVol ? FX.usd(r.hlVol) : '—'],
+    ['xStock mint', `<a class="link" href="https://solscan.io/token/${r.mint}" target="_blank" rel="noopener">${NN.short(r.mint, 4, 4)}</a>`],
+  ].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('');
+}
+function splitList(split) {
+  $('#splitL').innerHTML = split.slice(0, 8).map((r) => `<li><span class="k">${r.s}</span><span class="muted">SOL ${FX.pct(r.gS)} · HL ${FX.pct(r.gH)}</span><span class="mono">${FX.bps(r.apart)} bps</span></li>`).join('') || '<li class="faint">Waiting for both venues.</li>';
+}
+$('#tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-s]'); if (!tr) return; sel = tr.dataset.s; history.replaceState(null, '', '#' + sel); table(); detail(); tape(); });
+document.querySelector('.tt thead').addEventListener('click', (e) => {
+  const th = e.target.closest('th[data-k]'); if (!th) return;
+  if (sortK === th.dataset.k) sortDir *= -1; else { sortK = th.dataset.k; sortDir = sortK === 's' ? 1 : -1; }
+  document.querySelectorAll('.tt th').forEach((x) => x.removeAttribute('aria-sort')); th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending'); table();
+});
+$('#q').addEventListener('input', (e) => { filter = e.target.value.trim().toUpperCase(); table(); });
+
+/* ---------- overnight tape: Hyperliquid 15m candles, % vs the last close ---------- */
+let tapeFor = '';
+async function tape() {
+  const r = last.find((x) => x.s === sel); if (!r || tapeFor === sel + (r.hRef || '')) return;
+  tapeFor = sel + (r.hRef || '');
+  $('#tapeT').textContent = `Overnight tape · ${r.s}`;
+  const box = $('#chart'), coin = (CONFIG.stocks.find((x) => x.s === sel) || {}).hl, ref = r.hRef;
+  try {
+    if (!ref) throw new Error('no reference');
+    const now = Date.now();
+    const res = await fetch('https://api.hyperliquid.xyz/info', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'candleSnapshot', req: { coin: 'xyz:' + coin, interval: '15m', startTime: now - 48 * 3600e3, endTime: now } }) });
+    const c = await res.json(); if (!Array.isArray(c) || !c.length) throw new Error('empty');
+    const pts = c.map((k) => [k.t, +k.c / ref - 1]);
+    const W = 1000, H = 260, L = 46, R = 70, T = 16, B = 30, t0 = pts[0][0], t1 = now;
+    const ys = pts.map((p) => p[1]).concat([0, r.gS ?? 0]), lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(.002, (hi - lo) * .12);
+    const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => T + (hi + pad - v) / (hi - lo + 2 * pad) * (H - T - B);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.s} on Hyperliquid, last 48 hours"><defs><linearGradient id="ahArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+    for (let d = -3; d <= 1; d++) {                       // shade NYSE regular sessions
+      const p = MKT.parts(new Date(now + d * 864e5)), day = new Date(now + d * 864e5);
+      if (!MKT.isTradingDay(day)) continue;
+      const a = MKT.ny(p.y, p.m, p.d, 9, 30).getTime(), cm = MKT.closeMinOn(day), b = MKT.ny(p.y, p.m, p.d, Math.floor(cm / 60), cm % 60).getTime();
+      const xa = Math.max(L, X(a)), xb = Math.min(W - R, X(b)); if (xb > xa) s += `<rect class="sess" x="${xa}" y="${T}" width="${xb - xa}" height="${H - T - B}"/><text x="${xa + 4}" y="${H - B + 14}">NYSE</text>`;
+    }
+    for (let k = 0; k <= 4; k++) { const v = lo - pad + (k / 4) * (hi - lo + 2 * pad); s += `<text x="${L - 6}" y="${Y(v) + 3}" text-anchor="end">${FX.pct(v, 1)}</text>`; }
+    s += `<line class="zero" x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}"/><text x="${W - R + 6}" y="${Y(0) + 3}">close</text>`;
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+    s += `<path class="area" d="${path}L${X(pts[pts.length - 1][0]).toFixed(1)} ${Y(lo - pad)}L${X(pts[0][0]).toFixed(1)} ${Y(lo - pad)}Z"/><path class="ln" d="${path}"/>`;
+    const lp = pts[pts.length - 1]; s += `<circle class="dot" cx="${X(lp[0])}" cy="${Y(lp[1])}" r="3.5"/><text x="${X(lp[0]) + 8}" y="${Y(lp[1]) + 3}" style="fill:var(--ink)">HL ${FX.pct(lp[1])}</text>`;
+    if (r.gS !== null) s += `<circle class="sol" cx="${X(now)}" cy="${Y(r.gS)}" r="4"/><text x="${X(now) + 8}" y="${Y(r.gS) + 16}">SOL ${FX.pct(r.gS)}</text>`;
+    for (let h = 0; h <= 48; h += 12) { const t = now - (48 - h) * 3600e3, l = nyLabel(new Date(t)); s += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${l.wd.slice(0, 3)} ${l.hm}</text>`; }
+    box.innerHTML = s + '</svg>';
+  } catch (e) { tapeFor = ''; box.innerHTML = `<p class="faint t-small" style="padding:var(--s5) 0">Hyperliquid candles could not be read right now (${e.message}). The board above still updates.</p>`; }
+}
+
+/* ---------- share card (1200×630) ---------- */
+function card() {
+  const cv = $('#card'), g = cv.getContext('2d'), ok = last.filter((r) => r.gap !== null).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap)).slice(0, 5);
+  if (!ok.length) return;
+  const live = ok[0].live, css = getComputedStyle(document.documentElement), sans = 'Schibsted Grotesk, sans-serif', mono = 'Geist Mono, monospace';
+  const up = css.getPropertyValue('--up').trim() || '#6fe0ae', dn = css.getPropertyValue('--dn').trim() || '#ff7a7a';
+  g.fillStyle = '#060708'; g.fillRect(0, 0, 1200, 630);
+  const air = g.createRadialGradient(600, 1720, 1090, 600, 1720, 1270); air.addColorStop(0, '#474d58'); air.addColorStop(.25, '#1b1f25'); air.addColorStop(1, '#06070800');
+  g.fillStyle = air; g.fillRect(0, 0, 1200, 630);
+  const gr = g.createRadialGradient(600, 1720, 0, 600, 1720, 1136); gr.addColorStop(0, '#dde1e8'); gr.addColorStop(.9, '#565d6c'); gr.addColorStop(.982, '#8a91a0'); gr.addColorStop(.994, '#f8f9fb'); gr.addColorStop(1, '#f8f9fb00');
+  g.fillStyle = gr; g.fillRect(0, 0, 1200, 630);
+  g.fillStyle = '#eef0f3'; g.beginPath(); g.arc(78, 72, 18, Math.PI, 0); g.closePath(); g.fill();
+  g.strokeStyle = '#eef0f3'; g.lineWidth = 3; g.beginPath(); g.arc(78, 80, 16.5, 0, Math.PI); g.closePath(); g.stroke();
+  g.font = `700 26px ${sans}`; g.fillText('AFTERHOURS', 112, 82);
+  const n = nyLabel(MKT.session().next);
+  g.fillStyle = '#a7acb5'; g.font = `500 22px ${sans}`; g.textAlign = 'right';
+  g.fillText(live ? 'Premium to NYSE, live' : `Implied open · ${n.wd} ${n.d} ${n.m}, 09:30 ET`, 1140, 82); g.textAlign = 'left';
+  g.fillStyle = '#eef0f3'; g.font = `650 64px ${sans}`; g.fillText(live ? 'On-chain vs the bell.' : `${ok[0].s} ${FX.pct(ok[0].gap)} before the bell.`, 60, 190);
+  ok.forEach((r, i) => {
+    const y = 270 + i * 54; g.fillStyle = '#eef0f3'; g.font = `650 30px ${sans}`; g.fillText(r.s, 60, y);
+    g.fillStyle = '#a7acb5'; g.font = `400 20px ${mono}`; g.fillText(`SOL ${FX.pct(r.gS)}  HL ${FX.pct(r.gH)}`, 220, y - 2);
+    g.fillStyle = r.gap >= 0 ? up : dn; g.font = `600 30px ${mono}`; g.textAlign = 'right'; g.fillText(FX.pct(r.gap), 1140, y); g.textAlign = 'left';
+    g.fillStyle = '#ffffff14'; g.fillRect(60, y + 16, 1080, 1);
+  });
+  g.fillStyle = '#a7acb5'; g.font = `500 20px ${sans}`; g.fillText('Solana xStocks + Hyperliquid HIP-3 vs the last NYSE close', 60, 560);
+  g.textAlign = 'right'; g.fillStyle = '#eef0f3'; g.fillText(CONFIG.site.replace('https://', ''), 1140, 560); g.textAlign = 'left';
+  const txt = live ? `On-chain stocks vs NYSE, live: ${ok.slice(0, 3).map((r) => r.s + ' ' + FX.pct(r.gap)).join(', ')}` : `Implied open for ${n.wd}: ${ok.slice(0, 3).map((r) => '$' + r.s + ' ' + FX.pct(r.gap)).join(', ')}. Solana prices the open first.`;
+  $('#post').href = 'https://x.com/intent/post?text=' + encodeURIComponent(txt + ' ' + CONFIG.site);
+}
+$('#dl').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'afterhours-gap.png'; a.href = $('#card').toDataURL('image/png'); a.click(); });
+
+DATA.on(() => { board(); tape(); });
+DATA.start();
+document.fonts && document.fonts.ready.then(() => card());
+</script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" data-theme="lunar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFTERHOURS · Solana prices the open first.</title>
+<meta name="description" content="A terminal for where US stocks will open. Tokenized stocks on Solana and stock perps on Hyperliquid trade around the clock, so Monday's gap shows up on Sunday.">
+<meta name="theme-color" content="#060708">
+<meta property="og:title" content="AFTERHOURS · Solana prices the open first.">
+<meta property="og:description" content="Monday's gap shows up on Sunday. Live implied opens for US stocks from Solana xStocks and Hyperliquid HIP-3 perps.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fav.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nattnat.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="rail" data-arrive="nav">
+  <a class="rail-home" href="index.html" aria-label="AFTERHOURS home">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:750;font-size:1.0625rem;letter-spacing:.02em">AFTERHOURS</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="#board" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4.5h12M3 9h12M3 13.5h12"/><path d="M11 3v3M7 7.5v3M12.5 12v3"/></svg>Board</a>
+    <a class="rail-link" href="app.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2"/><path d="M5.5 7l2 2-2 2M9.5 11h3"/></svg>Terminal</a>
+    <a class="rail-link" href="#weekend"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 13h13"/><path d="M5 13a4 4 0 0 1 8 0"/><path d="M9 4v2M3.6 6.6l1.4 1.4M14.4 6.6 13 8"/></svg>Weekend</a>
+    <a class="rail-link" href="#forecast"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5 6.5 9l3 2.5 6-7"/><path d="M12 4.5h3.5V8" stroke-dasharray="1.6 1.6"/></svg>Forecast</a>
+    <a class="rail-link" href="docs.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" id="live" href="app.html" data-status="connecting" aria-label="NYSE status">
+    <b><i></i><em id="liveState" style="font-style:normal">NYSE</em></b><span id="liveTime">connecting</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main">
+  <a href="#board">Board</a><a href="app.html">Terminal</a><a href="#weekend">Weekend</a><a href="#forecast">Forecast</a><a href="docs.html">Docs</a>
+</nav>
+
+<main id="main">
+  <!-- HERO: claim + the gap board -->
+  <section class="hero ah bleed" data-scene data-label="The board" data-tone="accent">
+    <div class="horizon" data-horizon="intro dive" data-rim=".355"></div>
+    <div class="tape" aria-label="Implied moves"><div class="track" id="tape"><span class="tk"><span class="lbl">Reading Solana and Hyperliquid.</span></span></div></div>
+    <div class="wrap hero-top">
+      <p class="bell" id="bell" data-arrive="sub" data-state="connecting"><i></i><span id="bellState">NYSE</span><span class="sep"></span><span id="bellTime" class="mono">—</span></p>
+      <h1 class="t-hero"><span class="mask"><span data-arrive="l1">Solana prices</span></span><span class="mask"><span data-arrive="l2">the open first.</span></span></h1>
+      <p class="second" data-arrive="sub">Monday's gap shows up on Sunday.</p>
+      <div class="actions" data-arrive="act">
+        <a class="btn btn-primary btn-lg" href="app.html">Open the terminal</a>
+        <a class="btn btn-secondary btn-lg" href="#weekend">Weekend moves</a>
+      </div>
+    </div>
+    <div class="wrap board-wrap" id="board" data-arrive="fig">
+      <div class="board">
+        <header class="board-head">
+          <div>
+            <h2 id="boardTitle">The gap board</h2>
+            <p id="boardCap">Tokenized stocks on Solana and stock perps on Hyperliquid never close. Every row reads both against the last NYSE close.</p>
+          </div>
+          <div class="board-meta">
+            <span class="chip" id="lamp" data-tone=""><i></i><span>Connecting</span></span>
+            <span class="mono faint" id="upd" title="Last refresh">—</span>
+          </div>
+        </header>
+        <dl class="board-figs">
+          <div><dt id="f1k">Largest implied gap</dt><dd id="f1">—</dd></div>
+          <div><dt>Widest venue split</dt><dd id="f2">—</dd></div>
+          <div><dt>Hyperliquid stock perps, 24 h</dt><dd id="f3">—</dd></div>
+        </dl>
+        <div class="bt" role="table" aria-label="Implied open per stock">
+          <div class="bt-row bt-head" role="row">
+            <span>#</span><span>Stock</span><span class="r c-ref" id="hRef">Last close</span><span class="r c-sol">Solana · xStock</span><span class="r c-hl">Hyperliquid · HIP-3</span><span class="r c-impl" id="hImpl">Implied open</span><span class="r" id="hGap">Implied gap</span><span class="r">Apart</span>
+          </div>
+          <div class="bt-body" id="rows">
+            <div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div>
+          </div>
+        </div>
+        <footer class="board-foot">
+          <span id="srcLine">Solana: Jupiter price API · Hyperliquid: HIP-3 info API · Close: NYSE regular session</span>
+          <a class="link" href="app.html" style="color:var(--ink)">All 16 on the terminal</a>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT READS: steps + the session clock -->
+  <section class="band" data-scene data-label="How it reads" data-tone="hot" aria-labelledby="h-read">
+    <div class="wrap">
+      <div class="head2">
+        <h2 class="t-display" id="h-read">Two venues.<br>One open.</h2>
+        <p class="lede">NYSE trades six and a half hours a day. Tokenized stocks on Solana and stock perps on Hyperliquid trade all twenty-four, with real money on both. Read them against the last close and the gap is visible long before the bell.</p>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <figure class="figure">
+        <figcaption class="cap"><span id="clockCap">Hours each venue trades, New York time.</span><span class="faint" id="clockNow">—</span></figcaption>
+        <div class="scroll-x clock" id="clock"><div class="skel" style="height:170px"></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ROLL: the biggest mover, glowing -->
+  <section class="band black" data-scene data-label="Biggest gap" data-tone="cool" aria-labelledby="h-roll">
+    <div class="wrap center">
+      <div class="roll" id="roll" data-size="lg"></div>
+      <h2 class="t-h1" id="h-roll" style="max-width:22ch;margin:var(--s6) auto 0">The biggest gap rolls to the middle.</h2>
+      <p class="lede" style="margin-top:var(--s4)">Every 15 seconds the board re-reads sixteen stocks on two venues. The name in the middle is the largest implied move right now: <b id="rollNow" style="color:var(--ink)">reading</b>.</p>
+      <ol class="sched" id="bells" style="max-width:760px;margin-inline:auto;text-align:left"><li class="faint">Reading the NYSE calendar.</li></ol>
+      <a class="btn btn-secondary" href="app.html">Open the terminal</a>
+    </div>
+  </section>
+
+  <!-- WEEKEND: real Friday close -> Monday open, called on Sunday -->
+  <section class="band line" data-scene data-label="Weekend" data-tone="warm" aria-labelledby="h-weekend" id="weekend">
+    <div class="wrap">
+      <div class="head2">
+        <h2 class="t-display" id="h-weekend">Called on<br>Sunday night.</h2>
+        <p class="lede" id="wkLede">Every weekend sixty-five and a half hours pass between the closing bell and the next opening bell. Hyperliquid trades through all of them. Here is what it said on Sunday at 20:00 ET and again at 09:00, against the real Monday open.</p>
+      </div>
+      <div class="wk-top">
+        <div class="seg" id="wkPick" role="group" aria-label="Weekend"></div>
+        <span class="chip" id="wkLamp" data-tone=""><i></i><span>Reading</span></span>
+      </div>
+      <div class="wk" role="table" aria-label="Weekend gaps">
+        <div class="wk-row wk-head" role="row"><span>Stock</span><span class="r c-call" id="wkEveH">Sunday 20:00 ET</span><span class="r c-call" id="wk9H">Monday 09:00 ET</span><span class="r">Real opening gap</span><span class="r c-miss">Miss</span><span class="r">Direction</span></div>
+        <div id="wkRows"><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div><div class="bt-skel"><div class="skel"></div></div></div>
+        <div class="wk-foot"><span id="wkFoot">Hyperliquid HIP-3 hourly candles · NYSE opening prints</span><button class="link" id="wkMore" style="color:var(--ink)">Show all 16</button></div>
+      </div>
+      <div class="callout-big" id="wkBig" hidden><span class="big" id="wkBigN">—</span><p id="wkBigT"></p></div>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section class="band" data-scene data-label="AFTERHOURS" data-tone="accent" aria-labelledby="h-parts">
+    <div class="wrap">
+      <h2 class="t-h2" id="h-parts" style="max-width:24ch;margin-bottom:var(--s7)">AFTERHOURS is a board and everything around it.</h2>
+      <div class="cards">
+        <a class="card" href="app.html"><div class="field" data-motif="bodies"></div><span class="title">Terminal</span><span class="body">All sixteen stocks, both venues, the overnight tape and a card to share the gap.</span></a>
+        <a class="card" href="#weekend"><div class="field" data-motif="wave"></div><span class="title">Weekend</span><span class="body">Friday close to Monday open, and what Hyperliquid said on Sunday.</span></a>
+        <a class="card" href="app.html#split"><div class="field" data-motif="split"></div><span class="title">Venue split</span><span class="body">When Solana and Hyperliquid disagree, the difference in bps.</span></a>
+        <a class="card" href="#forecast"><div class="field" data-motif="orbit"></div><span class="title">Forecast</span><span class="body">Every call scored against the real open, session after session.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASURED -->
+  <section class="band" data-scene data-label="Measured" data-tone="accent" aria-labelledby="h-meas" style="padding-block:var(--s8)">
+    <div class="wrap">
+      <div class="strip-row">
+        <h2 class="t-h3" id="h-meas">Measured here</h2>
+        <dl class="readings">
+          <div><dt>Direction called at 09:00 ET</dt><dd><span id="m1">—</span><small>% · <span id="m1n">—</span> calls</small></dd></div>
+          <div><dt>Median miss at 09:00 ET</dt><dd><span id="m2">—</span><small>bps</small></dd></div>
+          <div><dt>Called the evening before</dt><dd><span id="m3">—</span><small>% · 20:00 ET</small></dd></div>
+        </dl>
+        <a class="btn btn-secondary" href="docs.html#scoring">How it is scored</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORECAST: the scored sheet on paper -->
+  <section class="band specimen" data-scene data-label="Forecast" data-tone="paper" aria-labelledby="h-forecast" id="forecast">
+    <div class="wrap">
+      <div class="sheet-stage">
+        <figure class="fsheet" id="fsheet">
+          <span class="stamp" id="stamp">Scored</span>
+          <header><b>Every call, scored at the bell</b><span id="sheetCap">Reading the sessions</span></header>
+          <div class="mx" id="mx"><div class="tk" id="mxT"></div><div class="cv" id="mxC"></div><div class="ds" id="mxD"></div></div>
+          <div class="legend"><span>Dark: direction right at 09:00 ET · size: size of the real gap · faint: missed</span><span>Right <b id="sheetRate">—</b></span></div>
+        </figure>
+      </div>
+      <p class="paper-by">Backtest on public data · Hyperliquid HIP-3 hourly candles · NYSE opening prints</p>
+      <h2 class="paper-title" id="h-forecast">The open forecast.</h2>
+      <p class="paper-lede">At 09:00 ET the Hyperliquid price, read against the last close, is the call. The opening print at 09:30 is the score. Nothing is hidden: every stock, every session.</p>
+      <div class="next" id="next">
+        <div class="next-head"><span><b id="nextT">Next open</b> · forecast model v0</span><span class="tag-preview">Preview · auto-post to X at 09:00 ET is next</span></div>
+        <div id="nextRows"></div>
+      </div>
+      <div class="paper-actions"><a class="btn btn-lg btn-ink" href="docs.html#scoring">How it is scored</a><a class="link-ink" href="app.html">Open the terminal</a></div>
+    </div>
+  </section>
+
+  <!-- BUILD / TOKEN -->
+  <section class="band" data-scene data-label="Token" data-tone="accent" aria-label="The public endpoint and the token">
+    <div class="wrap build">
+      <div>
+        <p class="eyebrow">Build</p>
+        <p class="code-line">GET afterhours.trade/api/board</p>
+        <p class="lede" style="margin-bottom:var(--s5);font-size:.9375rem">The whole board as JSON, free and cached for 15 seconds. Point a bot at it.</p>
+        <div class="row-btns"><a class="btn btn-primary" href="/api/board">Open the JSON</a><a class="btn btn-secondary" href="docs.html#api">API docs</a></div>
+      </div>
+      <div>
+        <p class="eyebrow">Token</p>
+        <div class="cmd"><code id="caCode">CA is posted here and on X at launch.</code><button class="copy" id="caCopy" hidden>Copy</button></div>
+        <div class="fees" id="fees"></div>
+        <div class="fees-legend" id="feesL"></div>
+        <div class="row-btns" style="margin-top:var(--s5)"><a class="btn btn-secondary" id="buyBtn" href="#" hidden>Buy $AFTERHOURS</a><a class="btn btn-secondary" id="xBtn" href="#">Follow on X</a><a class="btn btn-quiet" href="docs.html#token">Token docs</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close bleed" data-scene data-label="The gap" data-tone="accent" aria-labelledby="h-close">
+    <div class="horizon" data-horizon></div>
+    <div class="wrap">
+      <h2 class="t-display" id="h-close">The gap is already trading.</h2>
+      <a class="btn btn-primary btn-lg" href="app.html">Open the terminal</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:1.25rem;letter-spacing:.02em"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>AFTERHOURS</span>
+        <p class="line">Solana prices the open first.</p>
+      </div>
+      <nav aria-label="Footer"><a href="#board">Board</a><a href="app.html">Terminal</a><a href="#weekend">Weekend</a><a href="#forecast">Forecast</a><a href="docs.html">Docs</a></nav>
+    </div>
+    <div class="base">
+      <span class="t-mono">Prices: Jupiter · Hyperliquid · NYSE close · not investment advice</span>
+      <nav aria-label="Legal"><a href="docs.html">Methodology</a><a href="#" id="xLink">X</a></nav>
+    </div>
+    <p class="t-small faint" style="margin-top:var(--s4)">Live parts read public APIs in your browser. Hit rates are a backtest on public data. The forecast feed is a preview and is marked as such. Not investment advice. All times are New York (ET) unless stated.</p>
+  </div>
+</footer>
+
+<script src="nattnat.js"></script>
+<script src="project.js"></script>
+<script>
+NN.boot();
+const $ = (s) => document.querySelector(s);
+$('#xLink').href = CONFIG.x;
+
+/* ---------- bell + rail clock (real time, every second) ---------- */
+function bell() {
+  const s = MKT.session(), now = Date.now(), b = $('#bell'), live = $('#live');
+  if (s.open) {
+    b.dataset.state = 'open'; $('#bellState').innerHTML = 'NYSE <b>open</b>';
+    $('#bellTime').textContent = 'closes in ' + MKT.span(s.closeAt - now, true);
+    $('#liveState').textContent = 'OPEN'; $('#liveTime').textContent = MKT.clock(s.closeAt - now);
+  } else {
+    b.dataset.state = 'closed';
+    const day = s.nextIsToday ? '' : (MKT.DAYS[s.nextDay] || '') + ' ';
+    $('#bellState').innerHTML = `NYSE <b>closed</b>`;
+    $('#bellTime').textContent = `opens ${day}in ${MKT.span(s.next - now, true)}`;
+    $('#liveState').textContent = 'CLOSED'; $('#liveTime').textContent = MKT.clock(s.next - now);
+  }
+  live.dataset.status = 'live';
+}
+bell(); setInterval(bell, 1000);
+
+/* ---------- board ---------- */
+function cellV(px, g, label) { return `<span class="v">${FX.px(px)}<small class="${FX.sign(g)}">${label || FX.pct(g)}</small></span>`; }
+function draw() {
+  const st = DATA.state, status = DATA.status();
+  const sess = MKT.session(st.snap ? st.snapAt : new Date()), live = sess.open;
+  const all = DATA.rows(sess), rows = all.filter((r) => r.gap !== null).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+  // labels follow the session: closed -> implied gap vs last close; open -> premium vs NYSE now
+  $('#boardTitle').textContent = live ? 'The premium board' : 'The gap board';
+  $('#boardCap').textContent = live
+    ? 'Wall Street is open. Each row shows how far Solana and Hyperliquid trade from the live NYSE price. After the bell this turns into the implied open.'
+    : 'Tokenized stocks on Solana and stock perps on Hyperliquid never close. Every row reads both against the last NYSE close.';
+  $('#hRef').textContent = live ? 'NYSE now' : 'Last close';
+  $('#hImpl').textContent = live ? 'On-chain mid' : 'Implied open';
+  $('#hGap').textContent = live ? 'Premium' : 'Implied gap';
+  $('#f1k').textContent = live ? 'Largest premium' : 'Largest implied gap';
+  // lamp
+  const lamp = $('#lamp'), map = { live: ['live', 'Live'], partial: ['live', 'Live · partial'], snapshot: ['snapshot', 'Snapshot'], connecting: ['', 'Connecting'] };
+  lamp.dataset.tone = map[status][0]; lamp.querySelector('span').textContent = map[status][1];
+  $('#upd').textContent = status === 'snapshot' ? 'taken ' + st.snapAt.toISOString().slice(11, 16) + ' UTC · ' + st.snapAt.toISOString().slice(0, 10) : 'updated ' + new Date(st.at).toLocaleTimeString('en-GB', { hour12: false });
+  if (!rows.length) return;
+  // figures
+  const top = rows[0], split = all.filter((r) => r.apart !== null).sort((a, b) => b.apart - a.apart)[0];
+  const vol = all.reduce((a, r) => a + (r.hlVol || 0), 0);
+  $('#f1').innerHTML = `<span class="${FX.sign(top.gap)}">${FX.pct(top.gap)}</span><small>${top.s}</small>`;
+  $('#f2').innerHTML = split ? `${FX.bps(split.apart)}<small>bps · ${split.s}</small>` : '—';
+  $('#f3').innerHTML = vol ? FX.usd(vol) + '<small>notional</small>' : '—';
+  // rows (hero shows the 10 largest); the bar scale follows the largest move, never below 0.5 %
+  const MAXG = Math.max(0.005, Math.abs(top.gap) * 1.08);
+  $('#rows').innerHTML = rows.slice(0, 10).map((r, i) => {
+    const h = Math.min(1, Math.abs(r.gap) / MAXG), w = (h * 50).toFixed(2), sg = FX.sign(r.gap);
+    const bar = r.gap >= 0 ? `left:50%;width:${w}%` : `right:50%;width:${w}%`;
+    const hlTxt = r.hl !== null ? cellV(r.hl, r.gH, r.gH === null ? (r.hlIndex ? 'index' : '—') : null) : '<span class="v faint">—<small>not listed</small></span>';
+    return `<div class="bt-row" role="row">
+      <span class="n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="stk"><b>${r.s}</b><span>${r.name}</span></span>
+      <span class="v c-ref">${FX.px(r.ref)}<small>${r.refSrc === 'NYSE' ? (live ? 'live' : 'close') : r.refSrc}</small></span>
+      <span class="c-sol">${cellV(r.sol, r.gS)}</span>
+      <span class="c-hl">${hlTxt}</span>
+      <span class="v c-impl">${FX.px(r.implied)}<small>${live ? 'mid' : 'open'}</small></span>
+      <span class="g ${sg}" style="--h:${h.toFixed(3)}"><span class="bar"><i style="${bar}"></i></span><em>${FX.pct(r.gap)}</em></span>
+      <span class="ap">${FX.bps(r.apart)}<small>${r.apart === null ? '' : 'bps'}</small></span>
+      <span class="mob"><span>${live ? 'NYSE' : 'Close'} <b>${FX.px(r.ref)}</b></span><span>SOL <b>${FX.px(r.sol)}</b></span><span>HL <b>${FX.px(r.hl)}</b></span><span>Apart <b>${FX.bps(r.apart)}</b>${r.apart === null ? '' : ' bps'}</span></span>
+    </div>`;
+  }).join('');
+  // tape: every stock
+  const tk = all.filter((r) => r.gap !== null).map((r) => `<span class="tk"><b>${r.s}</b><span class="${FX.sign(r.gap)}">${FX.pct(r.gap)}</span><span class="lbl">${live ? 'prem.' : 'gap'}</span></span>`).join('');
+  $('#tape').innerHTML = tk + tk;
+}
+DATA.on(draw);
+
+/* ================= the rest of the page ================= */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayLabel = (d, long) => { const x = new Date(d + 'T12:00:00Z'); return (long ? WD[x.getUTCDay()] : WD[x.getUTCDay()].slice(0, 3)) + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
+const nyLabel = (date) => { const p = MKT.parts(date); return { wd: MKT.DAYS[p.wd] || p.wd, d: p.d, m: MON[p.m - 1], hm: String(p.h).padStart(2, '0') + ':' + String(p.mi).padStart(2, '0') }; };
+const nameOf = Object.fromEntries(CONFIG.stocks.map((x) => [x.s, x.name]));
+function countTo(el, to, d = 0) {
+  if (!el || to === null || !isFinite(to)) { if (el) el.textContent = '—'; return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = NN.num(to, d); return; }
+  const t0 = performance.now(), step = (now) => { const p = Math.min(1, (now - t0) / 1100); el.textContent = NN.num(to * (1 - Math.pow(1 - p, 3)), d); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- steps 01–06 ---------- */
+const STEPS = [
+  ['Close', '16:00 ET. The last regular NYSE print is the reference for every row.'],
+  ['Solana', 'xStocks trade around the clock on Solana. Jupiter routes the best price.'],
+  ['Hyperliquid', 'HIP-3 perps quote the same stocks 24/7, with real money behind each mark.'],
+  ['Implied open', 'Both prices are read against the close. Their mean is the implied open.'],
+  ['Apart', 'When the venues disagree, the distance between them is printed in bps.'],
+  ['Bell', '09:30 ET. The real open prints and every call is scored against it.'],
+];
+$('#steps').innerHTML = STEPS.map(([n, w], i) => `<li style="--c:${NN.heat(1 - i / (STEPS.length - 1))}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="name">${n}</span><span class="what">${w}</span></li>`).join('');
+
+/* ---------- session clock (SVG) ---------- */
+function drawClock() {
+  const now = new Date(), p = MKT.parts(now), hNow = p.h + p.mi / 60, trade = MKT.isTradingDay(now), cm = MKT.closeMinOn(now) / 60;
+  const W = 1000, L = 168, R = 24, x = (h) => L + (h / 24) * (W - L - R), rows = [['NYSE', 38], ['Solana · xStocks', 86], ['Hyperliquid · HIP-3', 134]];
+  let s = `<svg viewBox="0 0 ${W} 196" role="img" aria-label="Trading hours today, New York time"><defs><pattern id="ahHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#ffffff4d"/></pattern></defs>`;
+  for (let h = 0; h <= 24; h += 3) s += `<line class="grid" x1="${x(h)}" x2="${x(h)}" y1="18" y2="160"/><text x="${x(h)}" y="180" text-anchor="middle">${String(h % 24).padStart(2, '0')}:00</text>`;
+  rows.forEach(([n, y]) => { s += `<text class="lbl" x="0" y="${y + 5}">${n}</text><rect class="track" x="${x(0)}" y="${y - 9}" width="${x(24) - x(0)}" height="18" rx="4"/>`; });
+  if (trade) s += `<rect class="ext" x="${x(4)}" y="29" width="${x(9.5) - x(4)}" height="18" rx="4"/><rect class="on" x="${x(9.5)}" y="29" width="${x(cm) - x(9.5)}" height="18" rx="4"/><rect class="ext" x="${x(cm)}" y="29" width="${x(20) - x(cm)}" height="18" rx="4"/>`;
+  else s += `<text x="${x(12)}" y="43" text-anchor="middle">closed today · ${p.wd === 'Sat' || p.wd === 'Sun' ? 'weekend' : 'holiday'}</text>`;
+  s += `<rect class="chain" x="${x(0)}" y="77" width="${x(24) - x(0)}" height="18" rx="4"/><rect class="chain" x="${x(0)}" y="125" width="${x(24) - x(0)}" height="18" rx="4"/>`;
+  s += `<line class="mark" x1="${x(9)}" x2="${x(9)}" y1="14" y2="160"/><text class="marktxt" x="${x(9) - 6}" y="12" text-anchor="end">09:00 call</text><line class="mark" x1="${x(9.5)}" x2="${x(9.5)}" y1="14" y2="160"/><text class="marktxt" x="${x(9.5) + 6}" y="12">09:30 bell</text>`;
+  s += `<line class="now" x1="${x(hNow)}" x2="${x(hNow)}" y1="22" y2="160"/><text class="nowtxt" x="${x(hNow) + (hNow > 21 ? -6 : 6)}" y="194" text-anchor="${hNow > 21 ? 'end' : 'start'}">now ${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}</text></svg>`;
+  $('#clock').innerHTML = s;
+  const l = nyLabel(now);
+  $('#clockNow').textContent = `${l.wd} ${l.d} ${l.m} · ${l.hm} ET`;
+}
+drawClock(); setInterval(drawClock, 30000);
+
+/* ---------- roll + bells ---------- */
+const roll = NN.roll($('#roll'), CONFIG.stocks.map((x) => x.s));
+function nextDark(now) {
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(now.getTime() + i * 864e5), p = MKT.parts(d);
+    if (p.wd !== 'Fri' || !MKT.isTradingDay(d)) continue;
+    const cm = MKT.closeMinOn(d), close = MKT.ny(p.y, p.m, p.d, Math.floor(cm / 60), cm % 60);
+    if (close <= now) continue;
+    const open = MKT.session(new Date(close.getTime() + 6e4)).next;
+    return { close, open };
+  }
+  return null;
+}
+function bells() {
+  const now = new Date(), s = MKT.session(now), out = [];
+  const row = (code, what, note, at) => `<li><span class="code">${code}</span><span>${what}</span><span class="win">${note}</span><span class="in">in ${MKT.span(at - now)}</span></li>`;
+  if (s.open) { const c = nyLabel(s.closeAt); out.push(row('CLOSE', `Today, ${c.hm} ET`, 'the gap board takes over', s.closeAt)); }
+  const o = nyLabel(s.next), call = new Date(s.next.getTime() - 30 * 6e4);
+  if (call > now) out.push(row('CALL', `${o.wd} ${o.d} ${o.m}, 09:00 ET`, 'Hyperliquid read for the forecast', call));
+  out.push(row('OPEN', `${o.wd} ${o.d} ${o.m}, 09:30 ET`, 'every call is scored', s.next));
+  const dk = nextDark(now);
+  if (dk) { const a = nyLabel(dk.close), b = nyLabel(dk.open); out.push(row('DARK', `${a.wd.slice(0, 3)} ${a.hm} → ${b.wd.slice(0, 3)} 09:30`, `${MKT.span(dk.open - dk.close)} between the bells`, dk.close)); }
+  $('#bells').innerHTML = out.join('');
+}
+bells(); setInterval(bells, 1000);
+
+/* ---------- live board extras: roll, next-open forecast ---------- */
+function extras() {
+  const st = DATA.state, sess = MKT.session(st.snap ? st.snapAt : new Date()), all = DATA.rows(sess).filter((r) => r.gap !== null);
+  if (!all.length) return;
+  const top = [...all].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+  roll.set(CONFIG.stocks.findIndex((x) => x.s === top[0].s));
+  $('#rollNow').textContent = `${top[0].s} ${FX.pct(top[0].gap)}`;
+  const n = nyLabel(MKT.session().next);
+  $('#nextT').textContent = `Next open · ${n.wd} ${n.d} ${n.m}, 09:30 ET`;
+  if (sess.open) { $('#nextRows').innerHTML = `<div class="next-row" style="grid-template-columns:1fr"><span style="color:var(--paper-muted)">NYSE is open. The forecast for the next open starts at the close, 16:00 ET.</span></div>`; return; }
+  const max = Math.max(0.005, Math.abs(top[0].gap) * 1.08);
+  $('#nextRows').innerHTML = top.slice(0, 5).map((r) => { const w = (Math.min(1, Math.abs(r.gap) / max) * 50).toFixed(2), sg = FX.sign(r.gap); return `<div class="next-row"><b>${r.s}</b><span class="bar ${sg}"><i style="${r.gap >= 0 ? 'left' : 'right'}:50%;width:${w}%"></i></span><span class="p ${sg}">${FX.pct(r.gap)}</span><span class="c">SOL ${FX.pct(r.gS)} · HL ${FX.pct(r.gH)}</span></div>`; }).join('');
+}
+DATA.on(extras);
+
+/* ---------- weekend, measured, scored sheet (history) ---------- */
+let wkAll = false, wkDay = null, calls = [];
+function weekend() {
+  const sel = calls.filter((c) => c.day === wkDay).sort((a, b) => Math.abs(b.real) - Math.abs(a.real));
+  if (!sel.length) return;
+  const eveD = new Date(Date.parse(wkDay + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  $('#wkEveH').textContent = `${dayLabel(eveD, true).split(' ')[0]} 20:00 ET`;
+  $('#wk9H').textContent = `${dayLabel(wkDay, true).split(' ')[0]} 09:00 ET`;
+  const max = Math.max(0.01, Math.abs(sel[0].real) * 1.05);
+  $('#wkRows').innerHTML = sel.slice(0, wkAll ? 99 : 8).map((c) => {
+    const h = HIST.hit(c.at9, c.real), sg = FX.sign(c.real), w = (Math.min(1, Math.abs(c.real) / max) * 50).toFixed(2);
+    return `<div class="wk-row" role="row"><span class="stk"><b>${c.s}</b><span>${nameOf[c.s] || ''}</span></span>
+      <span class="pc c-call ${FX.sign(c.eve)}">${FX.pct(c.eve)}</span><span class="pc c-call ${FX.sign(c.at9)}">${FX.pct(c.at9)}</span>
+      <span class="g ${sg}" style="--h:${(Math.min(1, Math.abs(c.real) / max)).toFixed(3)}"><span class="bar"><i style="${c.real >= 0 ? 'left' : 'right'}:50%;width:${w}%"></i></span><em>${FX.pct(c.real)}</em></span>
+      <span class="pc c-miss" style="color:var(--muted)">${Math.round(Math.abs(c.at9 - c.real) * 1e4)} bps</span>
+      <span class="ok ${h === null ? '' : h ? 'y' : 'n'}">${h === null ? 'Flat' : h ? 'Right' : 'Missed'}</span>
+      <span class="m"><span>Eve ${FX.pct(c.eve)}</span><span>09:00 ${FX.pct(c.at9)}</span><span>Miss ${Math.round(Math.abs(c.at9 - c.real) * 1e4)} bps</span><span>${h === null ? 'Flat' : h ? 'Right' : 'Missed'}</span></span></div>`;
+  }).join('');
+  const sc = HIST.score(sel);
+  $('#wkFoot').textContent = `${dayLabel(sel[0].prevDay)} close → ${dayLabel(wkDay)} open · direction right at 09:00 ET: ${sc.dir === null ? '—' : Math.round(sc.dir * 100) + '%'} · on the evening before: ${sc.eve === null ? '—' : Math.round(sc.eve * 100) + '%'}`;
+  $('#wkMore').textContent = wkAll ? 'Show the top 8' : `Show all ${sel.length}`;
+}
+$('#wkMore').addEventListener('click', () => { wkAll = !wkAll; weekend(); });
+
+function sheet(list) {
+  const ds = HIST.days(list).slice(-10), stocks = CONFIG.stocks.map((x) => x.s).filter((s) => list.some((c) => c.s === s));
+  const cols = ds.length, rowsN = stocks.length, mx = $('#mx');
+  mx.style.setProperty('--rows', rowsN); mx.style.setProperty('--cols', cols); mx.style.setProperty('--ar', (cols * 3.4 / rowsN).toFixed(3));
+  $('#mxT').innerHTML = stocks.map((s) => `<span>${s}</span>`).join('');
+  $('#mxD').innerHTML = ds.map((d) => { const x = new Date(d + 'T12:00:00Z'); return `<span>${x.getUTCDate()} ${MON[x.getUTCMonth()]}</span>`; }).join('');
+  const cell = new Map(list.map((c) => [c.s + c.day, c]));
+  const box = $('#mxC'), canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); box.innerHTML = ''; box.appendChild(canvas);
+  const INK = [[0, '#fbfaf7'], [.14, '#eeede9'], [.32, '#cdcfd2'], [.52, '#9196a0'], [.72, '#4e535c'], [.88, '#24272c'], [1, '#101114']];
+  let stop = () => {};
+  const setup = () => {
+    stop();
+    const r = box.getBoundingClientRect(); if (!r.width) return;
+    const W = Math.round(Math.min(480, r.width / 1.5)), H = Math.round(W * r.height / r.width), cw = W / cols, ch = H / rowsN;
+    const f = NN.field(canvas, W, H, INK);
+    stop = NN.loop(box, (t) => {
+      const g = f.g; f.begin();
+      stocks.forEach((s, ri) => ds.forEach((d, ci) => {
+        const c = cell.get(s + d), cx = (ci + .5) * cw, cy = (ri + .5) * ch;
+        if (!c) return;
+        const h = HIST.hit(c.at9, c.real), size = Math.min(1, Math.abs(c.real) / 0.03), last = ci === cols - 1 ? 1 + .1 * Math.sin(2.2 * t + ri) : 1;
+        const bw = cw * (.16 + .46 * Math.sqrt(size)) * last, bh = ch * .4;
+        g.globalAlpha = h === null ? .28 : h ? .92 : .2;
+        g.beginPath(); g.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, bh / 2); g.fill();
+      }));
+      g.globalAlpha = 1;
+      f.present(Math.max(1, ch * .12), 1.15, .025, Math.floor(18 * t), .8);
+    }, 24);
+  };
+  setup(); new ResizeObserver(setup).observe(box);
+  const sc = HIST.score(list.filter((c) => ds.includes(c.day)));
+  $('#sheetRate').textContent = sc.dir === null ? '—' : NN.num(sc.dir * 100, 1) + '%';
+  $('#sheetCap').textContent = `${stocks.length} stocks · ${cols} sessions · ${dayLabel(ds[0])} to ${dayLabel(ds[cols - 1])}`;
+}
+
+HIST.load().then(({ data, src }) => {
+  calls = HIST.calls(data);
+  if (!calls.length) return;
+  const snap = src !== 'live', lamp = $('#wkLamp');
+  lamp.dataset.tone = snap ? 'snapshot' : 'live';
+  lamp.querySelector('span').textContent = snap ? 'Snapshot · ' + String(data.asOf).slice(0, 10) : 'Live history';
+  $('#stamp').textContent = snap ? 'Snapshot' : 'Scored';
+  // weekend picker: sessions that follow a weekend (3+ calendar days after the previous close), newest first
+  const wks = HIST.days(calls.filter((c) => c.gapDays >= 3)).reverse().slice(0, 4);
+  wkDay = wks[0] || HIST.days(calls).pop();
+  $('#wkPick').innerHTML = wks.map((d, i) => `<button aria-pressed="${i === 0}" data-d="${d}">${dayLabel(d)}</button>`).join('');
+  $('#wkPick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; wkDay = b.dataset.d; $('#wkPick').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); weekend(); });
+  weekend();
+  // the biggest gap in the window
+  const big = [...calls].sort((a, b) => Math.abs(b.real) - Math.abs(a.real))[0];
+  if (big) {
+    $('#wkBig').hidden = false;
+    $('#wkBigN').innerHTML = `<span class="${FX.sign(big.real)}">${FX.pct(big.real)}</span>`;
+    $('#wkBigT').innerHTML = `The largest gap in the last ${HIST.days(calls).length} sessions: <b>${big.s} opened ${FX.pct(big.real)} on ${dayLabel(big.day, true)}.</b> Hyperliquid had ${FX.pct(big.eve)} at 20:00 ET the evening before and ${FX.pct(big.at9)} at 09:00, half an hour before the opening bell.`;
+  }
+  // measured strip
+  const sc = HIST.score(calls), nDir = calls.filter((c) => Math.abs(c.real) >= HIST.FLAT).length;
+  countTo($('#m1'), sc.dir === null ? null : sc.dir * 100, 1); $('#m1n').textContent = nDir;
+  countTo($('#m2'), sc.miss, 0);
+  countTo($('#m3'), sc.eve === null ? null : sc.eve * 100, 1);
+  sheet(calls);
+});
+
+/* ---------- token ---------- */
+if (CONFIG.ca) {
+  $('#caCode').textContent = CONFIG.ca; $('#caCopy').hidden = false; $('#caCopy').dataset.copy = CONFIG.ca;
+  $('#buyBtn').hidden = false; $('#buyBtn').href = CONFIG.buyUrl(); $('#buyBtn').target = '_blank'; $('#buyBtn').rel = 'noopener';
+}
+$('#xBtn').href = CONFIG.x;
+const FEE_C = ['var(--ink)', 'var(--warm)', 'var(--cool)'];
+$('#fees').innerHTML = CONFIG.fees.map(([, v], i) => `<i style="flex:${v};background:${FEE_C[i % 3]}"></i>`).join('');
+$('#feesL').innerHTML = CONFIG.fees.map(([k, v], i) => `<span><i style="background:${FEE_C[i % 3]}"></i>${k} ${v}%</span>`).join('');
+
+DATA.start();
+</script>
+</body>
+</html>

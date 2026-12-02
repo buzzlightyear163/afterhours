@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="lunar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · AFTERHOURS</title>
+<meta name="description" content="How AFTERHOURS reads the gap: sources, method, scoring, the public API and the token.">
+<meta name="theme-color" content="#060708">
+<meta property="og:title" content="AFTERHOURS · Solana prices the open first.">
+<meta property="og:description" content="Monday's gap shows up on Sunday. Live implied opens for US stocks from Solana xStocks and Hyperliquid HIP-3 perps.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fav.png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nattnat.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="rail">
+  <a class="rail-home" href="index.html" aria-label="AFTERHOURS home">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:750;font-size:1.0625rem;letter-spacing:.02em">AFTERHOURS</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="index.html#board"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4.5h12M3 9h12M3 13.5h12"/><path d="M11 3v3M7 7.5v3M12.5 12v3"/></svg>Board</a>
+    <a class="rail-link" href="app.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2"/><path d="M5.5 7l2 2-2 2M9.5 11h3"/></svg>Terminal</a>
+    <a class="rail-link" href="index.html#weekend"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 13h13"/><path d="M5 13a4 4 0 0 1 8 0"/><path d="M9 4v2M3.6 6.6l1.4 1.4M14.4 6.6 13 8"/></svg>Weekend</a>
+    <a class="rail-link" href="index.html#forecast"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5 6.5 9l3 2.5 6-7"/><path d="M12 4.5h3.5V8" stroke-dasharray="1.6 1.6"/></svg>Forecast</a>
+    <a class="rail-link" href="docs.html" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" id="live" href="index.html" data-status="connecting" aria-label="NYSE status">
+    <b><i></i><em id="liveState" style="font-style:normal">NYSE</em></b><span id="liveTime">connecting</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main">
+  <a href="index.html#board">Board</a><a href="app.html">Terminal</a><a href="index.html#weekend">Weekend</a><a href="index.html#forecast">Forecast</a><a href="docs.html" aria-current="page">Docs</a>
+</nav>
+
+<main id="main">
+  <div class="tabs">
+    <div class="wrap">
+      <nav aria-label="Docs"><a href="#overview" aria-current="page">Overview</a><a href="#method">Method</a><a href="#scoring">Scoring</a><a href="#api">API</a><a href="#token">Token</a><a href="#risks">Risks</a></nav>
+      <div class="end"><a class="btn btn-secondary btn-sm" href="app.html">Open the terminal</a></div>
+    </div>
+  </div>
+  <div class="wrap doc">
+    <nav class="doc-nav" aria-label="Docs pages">
+      <p>Start</p><a href="#overview" aria-current="page">Overview</a><a href="#live">What is live</a><a href="#sources">Sources</a>
+      <p>Method</p><a href="#method">The implied open</a><a href="#indexes">SPY and QQQ</a><a href="#session">During the session</a><a href="#scoring">Scoring</a>
+      <p>Reference</p><a href="#api">Public API</a><a href="#token">Token</a><a href="#risks">Risks and FAQ</a>
+    </nav>
+    <article class="prose">
+      <p class="eyebrow">Docs</p>
+      <h1 id="overview">How AFTERHOURS reads the gap</h1>
+      <p class="lede">NYSE trades from 09:30 to 16:00 ET. Tokenized stocks on Solana and stock perps on Hyperliquid trade all day, every day. AFTERHOURS reads both against the last NYSE close, so the opening gap is visible hours before the bell.</p>
+
+      <h2 id="live">What is live and what is a preview</h2>
+      <table><thead><tr><th>Part</th><th>Status</th><th>Where it comes from</th></tr></thead><tbody>
+        <tr><td>Gap board and terminal</td><td><strong>Live</strong></td><td>Jupiter price API, Hyperliquid info API, NYSE close, read in your browser every 15 s</td></tr>
+        <tr><td>NYSE clock and countdown</td><td><strong>Live</strong></td><td>Regular session 09:30 to 16:00 ET, with the 2026 and 2027 NYSE holidays and early closes</td></tr>
+        <tr><td>Weekend table</td><td><strong>Live</strong></td><td>Hyperliquid hourly candles and NYSE opening prints, last 30 sessions</td></tr>
+        <tr><td>Hit rate and median miss</td><td><strong>Live</strong> (backtest)</td><td>Every call of the last sessions, scored against the real open</td></tr>
+        <tr><td>Overnight tape and share card</td><td><strong>Live</strong></td><td>Hyperliquid 15-minute candles, drawn in your browser</td></tr>
+        <tr><td>Forecast feed (posted to X at 09:00 ET)</td><td>Preview</td><td>Next: the 09:00 ET call posted automatically every trading day</td></tr>
+        <tr><td>Forecast model v1 (liquidity-weighted)</td><td>Preview</td><td>Next: weight each venue by depth instead of a plain mean</td></tr>
+      </tbody></table>
+      <p>If every live source is unreachable, the page falls back to a snapshot and says so with a <code>Snapshot</code> lamp and the time it was taken.</p>
+
+      <h2 id="sources">Sources</h2>
+      <table><thead><tr><th>Venue</th><th>What is read</th><th>Refresh</th></tr></thead><tbody>
+        <tr><td>Solana · xStocks</td><td>Jupiter price API v3 for each xStock mint (best routed price across Raydium, Meteora, Orca and others)</td><td>15 s</td></tr>
+        <tr><td>Hyperliquid · HIP-3</td><td><code>metaAndAssetCtxs</code> mark price for every HIP-3 dex that lists the stock, highest 24 h volume wins (today that is the <code>xyz</code> dex)</td><td>15 s</td></tr>
+        <tr><td>NYSE close</td><td>Last regular-session price per stock from Yahoo Finance, served by <code>/api/close</code>. If that is down, the xStocks reference price from Jupiter is used and marked <code>xStocks ref.</code></td><td>60 s</td></tr>
+      </tbody></table>
+      <div class="callout">Pyth's equity feeds now require an access key on Hermes, so the close comes from the regular-session print instead. The method does not change: one close per stock, taken at 16:00 ET.</div>
+
+      <h2 id="method">The implied open</h2>
+      <p>For every stock, each venue is read against the last close. The implied gap is the mean of the two. The distance between the two venues is printed in basis points.</p>
+      <div class="codeblock">
+        <header><div role="tablist"><button role="tab" aria-selected="true">Method</button></div><button class="copy" data-copy-from="#code-m">Copy</button></header>
+        <pre id="code-m">gap_solana      = xstock_price      / last_close - 1
+gap_hyperliquid = hip3_mark_price   / last_close - 1
+implied_gap     = mean(gap_solana, gap_hyperliquid)
+implied_open    = last_close * (1 + implied_gap)
+apart_bps       = |gap_solana - gap_hyperliquid| * 10 000</pre>
+      </div>
+      <h3 id="indexes">SPY and QQQ</h3>
+      <p>Hyperliquid lists the indexes, not the ETFs: <code>xyz:SP500</code> and <code>xyz:XYZ100</code>. Their gap is read against the S&amp;P 500 and Nasdaq-100 closes, then combined with the ETF's gap on Solana. Percent against percent, never price against price.</p>
+      <h3 id="session">During the session</h3>
+      <p>While NYSE is open the board switches to the <strong>premium board</strong>: each venue is read against the live NYSE price instead of the close. At 16:00 ET it turns back into the gap board on its own.</p>
+
+      <h2 id="scoring">Scoring</h2>
+      <p>The forecast is simple on purpose: the Hyperliquid price at <strong>09:00 ET</strong>, half an hour before the bell, read against the previous close. The score is the real opening print at 09:30.</p>
+      <ul>
+        <li><strong>Direction</strong>: right when the call and the real gap have the same sign. Opens within 10 bps of the close are called flat and are not scored for direction.</li>
+        <li><strong>Miss</strong>: the distance between the call and the real gap, in bps. The median is shown.</li>
+        <li><strong>The evening before</strong>: the same, using the Hyperliquid price at 20:00 ET the night before. For a Monday that is Sunday night.</li>
+      </ul>
+      <p>The call is the open price of the 09:00 ET hourly candle on Hyperliquid. The real gap is the NYSE opening print against the previous close. Every stock and every session is shown on the scored sheet; nothing is filtered out.</p>
+
+      <h2 id="api">Public API</h2>
+      <p>Three endpoints, free and cached at the edge. No key.</p>
+      <table><thead><tr><th>Endpoint</th><th>What</th><th>Cache</th></tr></thead><tbody>
+        <tr><td><code>GET /api/board</code></td><td>The board: reference, Solana, Hyperliquid, implied gap and apart per stock</td><td>15 s</td></tr>
+        <tr><td><code>GET /api/close</code></td><td>The last regular-session price per stock and index</td><td>30 s</td></tr>
+        <tr><td><code>GET /api/history</code></td><td>The last 30 sessions per stock: previous close, open, Hyperliquid at 09:00 ET and 20:00 ET the evening before</td><td>30 min</td></tr>
+      </tbody></table>
+      <div class="codeblock">
+        <header><div role="tablist"><button role="tab" aria-selected="true">curl</button><button role="tab" aria-selected="false">JavaScript</button></div><button class="copy" data-copy-from="#code-a">Copy</button></header>
+        <pre id="code-a">curl https://afterhours.trade/api/board</pre>
+        <pre hidden>const board = await fetch("https://afterhours.trade/api/board").then((r) =&gt; r.json())
+for (const row of board.rows) console.log(row.stock, row.impliedGap)</pre>
+      </div>
+
+      <h2 id="token">Token</h2>
+      <p><strong>$AFTERHOURS</strong> launches on pump.fun. Creator fees are split as shown below and the buyback is done from a public wallet.</p>
+      <table><thead><tr><th>Creator fees</th><th>Share</th></tr></thead><tbody id="feeRows"></tbody></table>
+      <p>Contract address: <code id="caDoc">posted here and on X at launch</code></p>
+
+      <h2 id="risks">Risks and FAQ</h2>
+      <h3>Is the implied open the real open?</h3>
+      <p>No. It is what two 24/7 venues trade at, read against the last close. The real open is set by NYSE at 09:30 ET. The scored sheet shows how close the 09:00 ET call has been.</p>
+      <h3>Why do Solana and Hyperliquid disagree?</h3>
+      <p>Different traders, different liquidity, funding on perps and thin books at night. A wide split is a signal in itself, not an error.</p>
+      <h3>Can anyone trade xStocks and HIP-3 perps?</h3>
+      <p>Not everywhere. Both have their own terms and regional limits. Check the issuer's and the venue's terms and your local rules.</p>
+      <h3>Is this advice?</h3>
+      <p>No. AFTERHOURS shows public prices and how they compared to the open in the past. It is not investment advice.</p>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#overview" aria-current="location">Overview</a><a href="#live">What is live</a><a href="#sources">Sources</a><a href="#method">Method</a><a href="#scoring">Scoring</a><a href="#api">API</a><a href="#token">Token</a><a href="#risks">Risks</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:1.25rem;letter-spacing:.02em"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>AFTERHOURS</span>
+        <p class="line">Solana prices the open first.</p>
+      </div>
+      <nav aria-label="Footer"><a href="index.html#board">Board</a><a href="app.html">Terminal</a><a href="index.html#weekend">Weekend</a><a href="index.html#forecast">Forecast</a><a href="docs.html">Docs</a></nav>
+    </div>
+    <div class="base">
+      <span class="t-mono">Prices: Jupiter · Hyperliquid · NYSE close · not investment advice</span>
+      <nav aria-label="Legal"><a href="docs.html">Methodology</a><a href="#" class="xLink">X</a></nav>
+    </div>
+    <p class="t-small faint" style="margin-top:var(--s4)">Live parts read public APIs in your browser. Hit rates are a backtest on public data. The forecast feed is a preview and is marked as such. Not investment advice. All times are New York (ET) unless stated.</p>
+  </div>
+</footer>
+<script src="nattnat.js"></script>
+<script src="project.js"></script>
+<script>
+NN.boot();
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('.xLink').forEach((a) => (a.href = CONFIG.x));
+function clock() { const s = MKT.session(), now = Date.now(); $('#liveState').textContent = s.open ? 'OPEN' : 'CLOSED'; $('#liveTime').textContent = MKT.clock((s.open ? s.closeAt : s.next) - now); $('#live').dataset.status = 'live'; }
+clock(); setInterval(clock, 1000);
+$('#feeRows').innerHTML = CONFIG.fees.map(([k, v]) => `<tr><td>${k}</td><td>${v}%</td></tr>`).join('');
+if (CONFIG.ca) $('#caDoc').textContent = CONFIG.ca;
+/* highlight the section in view */
+const links = [...document.querySelectorAll('.toc a, .doc-nav a')], secs = [...document.querySelectorAll('.prose h1[id], .prose h2[id], .prose h3[id]')];
+const spy = () => { let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < 140) cur = s; links.forEach((a) => { const on = a.getAttribute('href') === '#' + cur.id; if (on) a.setAttribute(a.closest('.toc') ? 'aria-current' : 'aria-current', a.closest('.toc') ? 'location' : 'page'); else a.removeAttribute('aria-current'); }); };
+addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
