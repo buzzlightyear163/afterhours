@@ -19,7 +19,7 @@
 
 <header class="rail">
   <a class="rail-home" href="index.html" aria-label="AFTERHOURS home">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>
+    <svg width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M50 10L71 50H29Z"/><path d="M25.8 60H74.2L90 90H10Z"/></g></svg>
     <span class="word" style="margin-left:10px;font-weight:750;font-size:1.0625rem;letter-spacing:.02em">AFTERHOURS</span>
   </a>
   <nav class="rail-links" aria-label="Main">
@@ -99,7 +99,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:1.25rem;letter-spacing:.02em"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4.5 12.25a9.5 9.5 0 0 1 19 0z" fill="currentColor"/><path d="M5.25 15.75a8.75 8.75 0 0 0 17.5 0z" stroke="currentColor" stroke-width="1.5"/></svg>AFTERHOURS</span>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:1.25rem;letter-spacing:.02em"><svg width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M50 10L71 50H29Z"/><path d="M25.8 60H74.2L90 90H10Z"/></g></svg>AFTERHOURS</span>
         <p class="line">Solana prices the open first.</p>
       </div>
       <nav aria-label="Footer"><a href="index.html#board">Board</a><a href="app.html">Terminal</a><a href="index.html#weekend">Weekend</a><a href="index.html#forecast">Forecast</a><a href="docs.html">Docs</a></nav>
@@ -244,8 +244,8 @@ function card() {
   g.fillStyle = air; g.fillRect(0, 0, 1200, 630);
   const gr = g.createRadialGradient(600, 1720, 0, 600, 1720, 1136); gr.addColorStop(0, '#dde1e8'); gr.addColorStop(.9, '#565d6c'); gr.addColorStop(.982, '#8a91a0'); gr.addColorStop(.994, '#f8f9fb'); gr.addColorStop(1, '#f8f9fb00');
   g.fillStyle = gr; g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = '#eef0f3'; g.beginPath(); g.arc(78, 72, 18, Math.PI, 0); g.closePath(); g.fill();
-  g.strokeStyle = '#eef0f3'; g.lineWidth = 3; g.beginPath(); g.arc(78, 80, 16.5, 0, Math.PI); g.closePath(); g.stroke();
+  g.save(); g.translate(58, 50); g.scale(.4, .4); g.fillStyle = g.strokeStyle = '#eef0f3'; g.lineWidth = 3; g.lineJoin = 'round';
+  for (const d of ['M50 10L71 50H29Z', 'M25.8 60H74.2L90 90H10Z']) { const m = new Path2D(d); g.fill(m); g.stroke(m); } g.restore(); g.fillStyle = '#eef0f3';
   g.font = `700 26px ${sans}`; g.fillText('AFTERHOURS', 112, 82);
   const n = nyLabel(MKT.session().next);
   g.fillStyle = '#a7acb5'; g.font = `500 22px ${sans}`; g.textAlign = 'right';

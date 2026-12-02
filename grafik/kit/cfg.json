@@ -1,0 +1,41 @@
+{
+ "name": "AFTERHOURS",
+ "ticker": "AFTERHOURS",
+ "handle": "AfterhoursTerm",
+ "domain": "afterhours.trade",
+ "bio": "Where US stocks will open, hours before the bell. Implied opens from Solana xStocks and Hyperliquid perps, scored against the real open.",
+ "palette": {
+  "bg": "#060708",
+  "bg2": "#14171c",
+  "ink": "#eef0f3",
+  "ink2": "#9aa0aa",
+  "accent": "#dfe3ea",
+  "accent2": "#7a818e"
+ },
+ "font": "grotesk",
+ "seed": 0,
+ "mark": "<g fill='currentColor' stroke='currentColor' stroke-width='3' stroke-linejoin='round'><path d='M50 10L71 50H29Z'/><path d='M25.8 60H74.2L90 90H10Z'/></g>",
+ "pfp": {
+  "style": "dark",
+  "scale": 0.46
+ },
+ "banner": {
+  "bg": "ribbon",
+  "text": "headline",
+  "h1": [
+   "Solana prices",
+   "the open first."
+  ],
+  "sub": "Implied opens for 16 US stocks, hours before the bell.",
+  "x": 560,
+  "y": 0.88,
+  "tilt": -0.62,
+  "amp": 0.08,
+  "width": 0.9,
+  "ty": 104
+ },
+ "launch": {
+  "layout": "wordmark",
+  "bg": "ribbon"
+ }
+}

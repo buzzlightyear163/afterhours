@@ -39,6 +39,6 @@ Pyth Hermes kräver numera nyckel för aktiekurser, därför tas stängningen fr
 | `site/docs.html` | Metod, källor, scoring, API, token, risker |
 | `site/api/*.js` | Vercel-funktioner: `close`, `history`, `board` |
 | `site/project.js` | CONFIG, NYSE-klockan, datakopplingen och snapshots |
-| `grafik/` | pfp, banner, launch, og, favicon och `x-kit.md` |
+| `grafik/` | pfp, banner, launch, og, favicon (Delta-märket), X-profil-preview och `x-kit.md`. Källan är `grafik/kit/cfg.json` (grafikkit) |
 
 Vercel: Framework **Other**, Root Directory **site**, inget build-kommando.
