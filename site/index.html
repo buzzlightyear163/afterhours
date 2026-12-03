@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#060708">
 <meta property="og:title" content="AFTERHOURS · Solana prices the open first.">
 <meta property="og:description" content="Monday's gap shows up on Sunday. Live implied opens for US stocks from Solana xStocks and Hyperliquid HIP-3 perps.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://afterhours-coral-seven.vercel.app/og.png">
+<meta name="twitter:image" content="https://afterhours-coral-seven.vercel.app/og.png">
+<meta property="og:url" content="https://afterhours-coral-seven.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="fav.png">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -733,7 +735,7 @@ html[data-arrive=run] [data-arrive=nav]{animation-delay:.4s}
     <div class="wrap build">
       <div>
         <p class="eyebrow">Build</p>
-        <p class="code-line">GET afterhours.trade/api/board</p>
+        <p class="code-line" id="apiLine">GET /api/board</p>
         <p class="lede" style="margin-bottom:var(--s5);font-size:.9375rem">The whole board as JSON, free and cached for 15 seconds. Point a bot at it.</p>
         <div class="row-btns"><a class="btn btn-primary" href="/api/board">Open the JSON</a><a class="btn btn-secondary" href="docs.html#api">API docs</a></div>
       </div>
@@ -1405,7 +1407,7 @@ window.CONFIG = {
   ticker: '$AFTERHOURS',
   ca: '',                                   // fill at launch; empty shows "posted here and on X at launch"
   x: 'https://x.com/',
-  site: 'https://afterhours.trade',
+  site: 'https://afterhours-coral-seven.vercel.app',   // byt till egen domän när den är köpt
   dexscreener: '',
   fees: [['Buyback', 50], ['Data & infra', 30], ['Dev', 20]],   // creator-fee split shown on the site (percent)
   refreshMs: 15000,                         // Solana + Hyperliquid poll
@@ -1897,6 +1899,7 @@ if (CONFIG.ca) {
   $('#buyBtn').hidden = false; $('#buyBtn').href = CONFIG.buyUrl(); $('#buyBtn').target = '_blank'; $('#buyBtn').rel = 'noopener';
 }
 $('#xBtn').href = CONFIG.x;
+if (location.host) $('#apiLine').textContent = 'GET ' + location.host + '/api/board';
 const FEE_C = ['var(--ink)', 'var(--warm)', 'var(--cool)'];
 $('#fees').innerHTML = CONFIG.fees.map(([, v], i) => `<i style="flex:${v};background:${FEE_C[i % 3]}"></i>`).join('');
 $('#feesL').innerHTML = CONFIG.fees.map(([k, v], i) => `<span><i style="background:${FEE_C[i % 3]}"></i>${k} ${v}%</span>`).join('');

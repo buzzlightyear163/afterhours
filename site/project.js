@@ -5,7 +5,7 @@ window.CONFIG = {
   ticker: '$AFTERHOURS',
   ca: '',                                   // fill at launch; empty shows "posted here and on X at launch"
   x: 'https://x.com/',
-  site: 'https://afterhours.trade',
+  site: 'https://afterhours-coral-seven.vercel.app',   // byt till egen domän när den är köpt
   dexscreener: '',
   fees: [['Buyback', 50], ['Data & infra', 30], ['Dev', 20]],   // creator-fee split shown on the site (percent)
   refreshMs: 15000,                         // Solana + Hyperliquid poll

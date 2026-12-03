@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#060708">
 <meta property="og:title" content="AFTERHOURS · Solana prices the open first.">
 <meta property="og:description" content="Monday's gap shows up on Sunday. Live implied opens for US stocks from Solana xStocks and Hyperliquid HIP-3 perps.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://afterhours-coral-seven.vercel.app/og.png">
+<meta name="twitter:image" content="https://afterhours-coral-seven.vercel.app/og.png">
+<meta property="og:url" content="https://afterhours-coral-seven.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="fav.png">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -109,8 +111,8 @@ apart_bps       = |gap_solana - gap_hyperliquid| * 10 000</pre>
       </tbody></table>
       <div class="codeblock">
         <header><div role="tablist"><button role="tab" aria-selected="true">curl</button><button role="tab" aria-selected="false">JavaScript</button></div><button class="copy" data-copy-from="#code-a">Copy</button></header>
-        <pre id="code-a">curl https://afterhours.trade/api/board</pre>
-        <pre hidden>const board = await fetch("https://afterhours.trade/api/board").then((r) =&gt; r.json())
+        <pre id="code-a">curl https://afterhours-coral-seven.vercel.app/api/board</pre>
+        <pre hidden>const board = await fetch("https://afterhours-coral-seven.vercel.app/api/board").then((r) =&gt; r.json())
 for (const row of board.rows) console.log(row.stock, row.impliedGap)</pre>
       </div>
 

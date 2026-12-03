@@ -1,7 +1,7 @@
 Kategori: Verktyg och checkers (premium-tech, snabbt läge)
 Tagline: Solana prices the open first.
 Plattform: pump.fun
-CA: (fylls i vid launch)   Domän: afterhours.trade (förslag)   X: @AfterhoursTerm (förslag)
+CA: (fylls i vid launch)   Sajt: https://afterhours-coral-seven.vercel.app   Domän: afterhours.trade (förslag, ej köpt)   X: @AfterhoursTerm (förslag)
 
 # AFTERHOURS
 
