@@ -62,7 +62,7 @@ Solana prices the open first.
 ```
 Svar 1 – direkt under:
 ```text
-CA: [CA]
+CA: H7eodug18o9Kxnj4vbCU3tYdjiRTPkD5cDJhaZqGpump
 
 The only CA for AFTERHOURS.
 ```
@@ -72,7 +72,7 @@ The only CA for AFTERHOURS.
 ```text
 AFTERHOURS shows where US stocks open before NYSE does: Solana xStocks and Hyperliquid stock perps, read against the last close. 16 stocks, live, every call scored at the bell.
 
-CA: [CA]
+CA: H7eodug18o9Kxnj4vbCU3tYdjiRTPkD5cDJhaZqGpump
 afterhours.trade
 ```
 2. Dag 1–2 – terminalen och venue split (~820 tecken). Bifoga en skärmdump av terminalen eller ett delningskort.

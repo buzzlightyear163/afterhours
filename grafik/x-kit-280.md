@@ -48,7 +48,7 @@ See Monday on Sunday: [länk]
 
 Svar 1 – CA (78/280)
 ```text
-CA: [CA]
+CA: H7eodug18o9Kxnj4vbCU3tYdjiRTPkD5cDJhaZqGpump
 
 The only CA for $AFTERHOURS.
 ```
@@ -68,7 +68,7 @@ What's on the board:
 ```text
 AFTERHOURS reads tokenized stocks on Solana and stock perps on Hyperliquid against the last NYSE close. The open, priced before the bell.
 
-CA: [CA]
+CA: H7eodug18o9Kxnj4vbCU3tYdjiRTPkD5cDJhaZqGpump
 [länk]
 ```
 
