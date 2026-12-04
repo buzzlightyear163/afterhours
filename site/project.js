@@ -4,7 +4,7 @@ window.CONFIG = {
   name: 'AFTERHOURS',
   ticker: '$AFTERHOURS',
   ca: 'H7eodug18o9Kxnj4vbCU3tYdjiRTPkD5cDJhaZqGpump',     // pump.fun CA
-  x: 'https://x.com/',
+  x: 'https://x.com/AfterHoursTerm',
   site: 'https://afterhours-coral-seven.vercel.app',   // byt till egen domän när den är köpt
   dexscreener: '',
   fees: [['Buyback', 50], ['Data & infra', 30], ['Dev', 20]],   // creator-fee split shown on the site (percent)

@@ -6,7 +6,7 @@ Alla inlägg och svar är räknade med X:s viktade räkning (länk = 23, CA = 44
 
 - **Nuvarande:** AFTERHOURS ($AFTERHOURS) – Solana prices the open first.
 - Alternativ: SUNDAY ($SUNDAY) – Monday's gap, on Sunday. · PREOPEN ($PREOPEN) – The open, before the open. · IMPLIED ($IMPLIED) – Where it opens, already priced.
-- Handle: @AfterhoursTerm (bäst) · @useafterhours · @AfterhoursHQ · @AfterhoursSol
+- Handle: @AfterHoursTerm (vald) – https://x.com/AfterHoursTerm
 - Domän: afterhours.trade (ledig 3 dec) · afterhours.markets · getafterhours.fun · afterhoursterminal.fun
 - Visningsnamn: AFTERHOURS
 - Tills domänen är köpt: använd https://afterhours-coral-seven.vercel.app där det står [länk].

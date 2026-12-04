@@ -262,7 +262,7 @@ function card() {
   g.fillStyle = '#a7acb5'; g.font = `500 20px ${sans}`; g.fillText('Solana xStocks + Hyperliquid HIP-3 vs the last NYSE close', 60, 560);
   g.textAlign = 'right'; g.fillStyle = '#eef0f3'; g.fillText(CONFIG.site.replace('https://', ''), 1140, 560); g.textAlign = 'left';
   const txt = live ? `On-chain stocks vs NYSE, live: ${ok.slice(0, 3).map((r) => r.s + ' ' + FX.pct(r.gap)).join(', ')}` : `Implied open for ${n.wd}: ${ok.slice(0, 3).map((r) => '$' + r.s + ' ' + FX.pct(r.gap)).join(', ')}. Solana prices the open first.`;
-  $('#post').href = 'https://x.com/intent/post?text=' + encodeURIComponent(txt + ' ' + CONFIG.site);
+  $('#post').href = 'https://x.com/intent/post?text=' + encodeURIComponent(txt + ' ' + CONFIG.site + (CONFIG.x.split('/').pop() ? ' via @' + CONFIG.x.split('/').pop() : ''));
 }
 $('#dl').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'afterhours-gap.png'; a.href = $('#card').toDataURL('image/png'); a.click(); });
 

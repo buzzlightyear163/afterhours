@@ -5,7 +5,7 @@ Konto med X Premium. Texterna är på engelska. Inga inlägg före launch.
 ## Namn, ticker, handle och domän
 - **Nuvarande:** AFTERHOURS ($AFTERHOURS) – Solana prices the open first.
 - Alternativ: SUNDAY ($SUNDAY) – Monday opens on Sunday. · PREOPEN ($PREOPEN) – See the open before it opens. · IMPLIED ($IMPLIED) – Where the bell will ring.
-- **Handle:** @AfterhoursTerm (terminal-känsla) · @AfterhoursSol · @useafterhours · @AfterhoursHQ
+- **Handle:** @AfterHoursTerm (vald) – https://x.com/AfterHoursTerm
 - **Domän:** afterhours.trade (ledig 2 dec) · afterhours.markets (ledig) · afterhoursterminal.fun (ledig) · getafterhours.fun (ledig). afterhours.fun är upptagen.
 - **Visningsnamn:** AFTERHOURS
 
